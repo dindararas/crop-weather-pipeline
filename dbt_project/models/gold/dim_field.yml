@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_field
+    description: 'Dimension model for agricultural fiel information. One row represents field information for one field'
+    columns:
+      - name: id
+        description: 'Unique identifier for agricultural field'
+        data_type: string
+        data_tests: 
+          - unique:
+              config: 
+                severity: warn
+
+          - not_null:
+              config:
+                severity: error
+                meta:
+                  priority: 'P1'
+                  action: 'Null field id. Check silver.silver_field'
+      
+      - name: south_coordinate
+        description: 'Latitude 1 for field'
+        data_type: float64
+
+      - name: west_coordinate
+        description: 'Longitude 1 for field'
+        data_type: float64
+
+      - name: north_coordinate
+        description: 'Latitude 2 for field'
+        data_type: float64
+
+      - name: east_coordinate
+        description: 'Longitude 2 for field'
+        data_type: float64
+
+      - name: area_m2
+        description: 'Field area in m2'
+        data_type: float64
+
+      - name: dwh_created_at
+        description: 'Datetime when data ingested to data warehouse'
+        data_type: date

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: silver_crop
+    description: 'Silver model for crop information. One row represents crop information for one crop'
+    columns:
+      - name: id
+        description: 'Unique identifier for crop'
+        data_type: string
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: error
+                meta:
+                  priority: 'P1'
+                  action: 'Null crop id. Check bronze.stg_crop'
+
+      - name: category
+        description: 'Category for crop e.g. Small Vegetables'
+        data_type: string
+
+      - name: crop_name
+        description: 'Familiar crop name'
+        data_type: string
+
+      - name: kc_initial
+        description: 'Crop coefficient in the initial growth stage'
+        data_type: float64
+
+      - name: kc_mid
+        description: 'Crop coefficient in the middle growth stage'
+        data_type: float64
+
+      - name: kc_end
+        description: 'Crop coefficient in the end of growth stage'
+        data_type: float64
+
+      - name: dwh_created_at
+        description: 'Datetime when data ingested to data warehouse'
+        data_type: datetime

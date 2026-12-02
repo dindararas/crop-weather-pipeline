@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: 'Date dimension table covering dates from the earliest field planting date up to the current date in Asia/Jakarta timezone'
+    columns:
+      - name: date_key
+        description: 'Surrogate primary key in YYYYMMDD integer format'
+        data_type: int64
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: 'Calendar date (YYYY-MM-DD)'
+        data_type: date
+        data_tests:
+          - unique
+          - not_null
+
+      - name: year
+        description: 'Calendar year (e.g., 2026)'
+        data_type: int64
+        data_tests:
+          - not_null
+
+      - name: quarter
+        description: 'Quarter of the year (1-4)'
+        data_type: int64
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+
+      - name: month
+        description: 'Calendar month number (1 to 12)'
+        data_type: int64
+        data_tests:
+          - not_null
+
+      - name: month_name
+        description: 'Full English name of the month (e.g., November)'
+        data_type: string
+        data_tests:
+          - not_null
+
+      - name: week
+        description: 'ISO week number of the year (1 to 53)'
+        data_type: int64
+
+      - name: day_of_month
+        description: 'Day of the month (1 to 31)'
+        data_type: int64
+        data_tests:
+          - not_null
+
+      - name: day_name
+        description: 'Full English name of the day of the week (e.g., Sunday)'
+        data_type: string
+
+
+      - name: is_weekend
+        description: 'Boolean flag indicating whether the date falls on Saturday or Sunday'
+        data_type: bool
+
+
+      - name: dwh_created_at
+        description: 'Datetime when data ingested to data warehouse'
+        data_type: date

@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: silver_daily_weather
+    description: 'Silver model for daily weather. One row represents daily weather and soil metrics per field'
+    columns:
+      - name: period
+        description: 'Weather date'
+        data_type: date
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+                meta:
+                  priority: 'P1'
+                  action: 'Null period. Check bronze.stg_weather_daily or bronze.stg_weather_hourly'
+
+      - name: field_id
+        description: 'Unique identifier for the agricultural field'
+        data_type: string
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+                meta:
+                  priority: 'P2'
+                  action: 'Null field_id breaks join to dim_field. Check bronze.stg_weather_daily or bronze.stg_weather_hourly'
+
+      - name: max_temperature
+        description: 'Maximum temperature in certain location in particular day'
+        data_type: float64
+        data_tests:
+          - non_negative:
+              config:
+                severity: warn
+                meta:
+                  priority: 'P2'
+                  action: 'It is impossible that temperature in Indonesia <0 degree Celcius. Check bronze.stg_weather_daily'
+
+      - name: min_temperature
+        description: 'Minimum temperature in certain location in particular day'
+        data_type: float64
+        data_tests:
+          - non_negative:
+              config:
+                severity: warn
+                meta:
+                  priority: 'P2'
+                  action: 'It is impossible that temperature in Indonesia <0 degree Celcius. Check bronze.stg_weather_daily'
+
+      - name: avg_temperature
+        description: 'Average temperature in certain location in particular day'
+        data_type: float64
+        data_tests:
+          - non_negative:
+              config:
+                severity: warn
+                meta:
+                  priority: 'P2'
+                  action: 'It is impossible that temperature in Indonesia <0 degree Celcius. Check bronze.stg_weather_daily'
+
+      - name: precipitation_mm
+        description: 'Total precipitation in particular day in mm'
+        data_type: float64
+        data_tests:
+          - non_negative:
+              config:
+                severity: warn
+                meta:
+                  priority: 'P2'
+                  action: 'It is impossible that precipitation<0. Check bronze.stg_weather_daily'
+
+      - name: daylight_hours
+        description: 'Total duration of daylight in a day'
+        data_type: float64
+
+      - name: avg_soil_temperature_6cm
+        description: 'Average soil temperature at the depth of 6 cm'
+        data_type: float64
+
+      - name: avg_soil_moisture_3_to_9cm
+        description: 'Average volumetric soil moisture at the depth of 3-9 cm'
+        data_type: float64
+
+      - name: avg_soil_moisture_9_to_27cm
+        description: 'Average volumetric soil moisture at the depth of 9-27 cm'
+        data_type: float64
+
+      - name: dwh_created_at
+        description: 'Datetime when data ingested to data warehouse'
+        data_type: datetime

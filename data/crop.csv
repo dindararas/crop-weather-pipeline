@@ -1,0 +1,112 @@
+crop_id;category;crop_name;kc_ini;kc_mid;kc_end;max_height_m;min_root_depth_m;max_root_depth_m;depletion_fraction_p
+CR001;Small Vegetables;Broccoli;1.05;0.95;0.3;0.4;0.4;0.6;0.45
+CR002;Small Vegetables;Brussel Sprouts;1.05;0.95;0.4;0.4;0.4;0.6;0.45
+CR003;Small Vegetables;Cabbage;1.05;0.95;0.4;0.4;0.5;0.8;0.45
+CR004;Small Vegetables;Carrots;1.05;0.95;0.3;0.3;0.5;1.0;0.35
+CR005;Small Vegetables;Cauliflower;1.05;0.95;0.4;0.4;0.4;0.7;0.45
+CR006;Small Vegetables;Celery;1.05;1.0;0.6;0.6;0.3;0.5;0.2
+CR007;Small Vegetables;Garlic;1.0;0.7;0.3;0.3;0.3;0.5;0.3
+CR008;Small Vegetables;Lettuce;1.0;0.95;0.3;0.3;0.3;0.5;0.3
+CR009;Small Vegetables;Onions - dry;1.05;0.75;0.4;0.4;0.3;0.6;0.3
+CR010;Small Vegetables;Onions - green;1.0;1.0;0.3;0.3;0.3;0.6;0.3
+CR011;Small Vegetables;Onions - seed;1.05;0.8;0.5;0.5;0.3;0.6;0.35
+CR012;Small Vegetables;Spinach;1.0;0.95;0.3;0.3;0.3;0.5;0.2
+CR013;Small Vegetables;Radish;0.9;0.85;0.3;0.3;0.3;0.5;0.3
+CR014;Solanaceae;Egg Plant;1.05;0.9;0.8;0.8;0.7;1.2;0.45
+CR015;Solanaceae;Sweet Peppers (bell);1.05;0.9;0.7;0.7;0.5;1.0;0.3
+CR016;Solanaceae;Tomato;1.15;0.8;0.7;0.6;0.7;1.5;0.4
+CR017;Cucurbitaceae;Cantaloupe;0.5;0.85;0.6;0.3;0.9;1.5;0.45
+CR018;Cucurbitaceae;Cucumber - Fresh Market;0.6;1.0;0.75;0.3;0.7;1.2;0.5
+CR019;Cucurbitaceae;Cucumber - Machine harvest;0.5;1.0;0.9;0.3;0.7;1.2;0.5
+CR020;Cucurbitaceae;Pumpkin Winter Squash;1.0;0.8;0.4;0.4;1.0;1.5;0.35
+CR021;Cucurbitaceae;Squash Zucchini;0.95;0.75;0.3;0.3;0.6;1.0;0.5
+CR022;Cucurbitaceae;Sweet Melons;1.05;0.75;0.4;0.4;0.8;1.5;0.4
+CR023;Cucurbitaceae;Watermelon;0.4;1.0;0.75;0.4;0.8;1.5;0.4
+CR024;Roots and Tubers;Beets table;1.05;0.95;0.4;0.4;0.6;1.0;0.5
+CR025;Roots and Tubers;Cassava - year 1;0.3;0.8;0.3;1.0;0.5;0.8;0.35
+CR026;Roots and Tubers;Cassava - year 2;0.3;1.1;0.5;1.5;0.7;1.0;0.4
+CR027;Roots and Tubers;Parsnip;0.5;1.05;0.95;0.4;0.5;1.0;0.4
+CR028;Roots and Tubers;Potato;1.15;0.75;0.6;0.6;0.4;0.6;0.35
+CR029;Roots and Tubers;Sweet Potato;1.15;0.65;0.4;0.4;1.0;1.5;0.65
+CR030;Roots and Tubers;Turnip and Rutabaga;1.1;0.95;0.6;0.6;0.5;1.0;0.5
+CR031;Roots and Tubers;Sugar Beet;0.35;1.2;0.7;0.5;0.7;1.2;0.55
+CR032;Legumes;Beans green;0.5;1.05;0.9;0.4;0.5;0.7;0.45
+CR033;Legumes;Beans dry and Pulses;0.4;1.15;0.35;0.4;0.6;0.9;0.45
+CR034;Legumes;Chick pea;1.0;0.35;0.4;0.4;0.6;1.0;0.5
+CR035;Legumes;Fababean Fresh;0.5;1.15;1.1;0.8;0.5;0.7;0.45
+CR036;Legumes;Fababean Dry Seed;0.5;1.15;0.3;0.8;0.5;0.7;0.45
+CR037;Legumes;Garbanzo;0.4;1.15;0.35;0.8;0.6;1.0;0.45
+CR038;Legumes;Green Gram and Cowpeas;1.05;0.6;0.4;0.4;0.6;1.0;0.45
+CR039;Legumes;Groundnut Peanut;1.15;0.6;0.4;0.4;0.5;1.0;0.5
+CR040;Legumes;Lentil;1.1;0.3;0.5;0.5;0.6;0.8;0.5
+CR041;Legumes;Peas Fresh;0.5;1.15;1.1;0.5;0.6;1.0;0.35
+CR042;Legumes;Peas Dry Seed;1.15;0.3;0.5;0.5;0.6;1.0;0.4
+CR043;Legumes;Soybeans;1.15;0.5;0.75;0.5;0.6;1.3;0.5
+CR044;Perennial Vegetables;Artichokes;0.5;1.0;0.95;0.7;0.6;0.9;0.45
+CR045;Perennial Vegetables;Asparagus;0.5;0.95;0.3;0.5;1.2;1.8;0.45
+CR046;Perennial Vegetables;Mint;0.6;1.15;1.1;0.7;0.4;0.8;0.4
+CR047;Perennial Vegetables;Strawberries;0.4;0.85;0.75;0.2;0.2;0.3;0.2
+CR048;Fibre Crops;Cotton;1.15;0.7;0.5;1.5;1.0;1.7;0.65
+CR049;Fibre Crops;Flax;1.1;0.25;1.2;1.2;1.0;1.5;0.5
+CR050;Fibre Crops;Sisal;0.4;0.4;1.5;1.5;0.5;1.0;0.8
+CR051;Oil Crops;Castorbean Ricinus;1.15;0.55;0.3;0.3;1.0;2.0;0.5
+CR052;Oil Crops;Rapeseed Canola;1.05;0.35;0.6;0.6;1.0;1.5;0.6
+CR053;Oil Crops;Safflower;1.05;0.25;0.8;0.8;1.0;2.0;0.6
+CR054;Oil Crops;Sesame;1.1;0.25;1.0;1.0;1.0;1.5;0.6
+CR055;Oil Crops;Sunflower;1.05;0.35;2.0;2.0;0.8;1.5;0.45
+CR056;Cereals;Barley;1.15;0.25;1.0;1.0;1.0;1.5;0.55
+CR057;Cereals;Oats;1.15;0.25;1.0;1.0;1.0;1.5;0.55
+CR058;Cereals;Spring Wheat;1.15;0.3;1.0;1.0;1.0;1.5;0.55
+CR059;Cereals;Winter Wheat with frozen soils;1.15;0.3;1.0;1.0;1.5;1.8;0.55
+CR060;Cereals;Winter Wheat with non-frozen soils;1.15;0.3;1.0;1.0;1.5;1.8;0.55
+CR061;Cereals;Maize;1.2;0.5;2.0;2.0;1.0;1.7;0.55
+CR063;Cereals;Millet;1.0;0.3;1.5;1.5;1.0;2.0;0.55
+CR064;Cereals;Sorghum grain;1.05;0.55;1.5;1.5;1.0;2.0;0.55
+CR065;Cereals;Sorghum sweet;1.2;1.05;3.0;3.0;1.0;2.0;0.5
+CR066;Cereals;Rice;1.05;1.2;0.75;1.0;0.5;1.0;0.2
+CR067;Forages;Alfalfa Hay averaged cutting;0.4;0.95;0.9;0.7;1.0;2.0;0.55
+CR068;Forages;Bermuda hay averaged cutting;0.55;1.0;0.85;0.35;1.0;1.5;0.55
+CR069;Forages;Clover hay Berseem averaged cutting;0.4;0.9;0.85;0.6;0.6;0.9;0.5
+CR070;Forages;Rye Grass hay averaged cutting;0.95;1.05;1.0;0.3;0.6;1.0;0.6
+CR071;Forages;Sudan Grass hay annual;0.5;0.9;0.85;1.2;1.0;1.5;0.55
+CR072;Forages;Grazing Pasture Rotated;0.4;0.95;0.85;0.2;0.5;1.5;0.6
+CR073;Forages;Turf grass cool season;0.9;0.95;0.95;0.1;0.5;1.0;0.4
+CR074;Forages;Turf grass warm season;0.8;0.85;0.85;0.1;0.5;1.0;0.5
+CR075;Sugar Crops;Sugar Cane;0.4;1.25;0.75;3.0;1.2;2.0;0.65
+CR076;Tropical Fruits;Banana 1st year;0.5;1.1;1.0;3.0;0.5;0.9;0.35
+CR077;Tropical Fruits;Banana 2nd year;1.0;1.2;1.1;4.0;0.5;0.9;0.35
+CR078;Tropical Fruits;Cacao;1.0;1.05;1.05;3.0;0.7;1.0;0.3
+CR079;Tropical Fruits;Coffee bare ground cover;0.9;0.95;0.95;2.5;0.9;1.5;0.4
+CR080;Tropical Fruits;Coffee with weeds;1.05;1.1;1.1;2.5;0.9;1.5;0.4
+CR081;Tropical Fruits;Date Palms;0.9;0.95;0.95;8.0;1.5;2.5;0.5
+CR082;Tropical Fruits;Palm Trees;0.95;1.0;1.0;8.0;0.7;1.1;0.65
+CR083;Tropical Fruits;Pineapple bare soil;0.5;0.3;0.3;0.9;0.3;0.6;0.5
+CR084;Tropical Fruits;Pineapple with grass cover;0.5;0.5;0.5;0.9;0.3;0.6;0.5
+CR085;Tropical Fruits;Rubber Trees;0.95;1.0;1.0;10.0;1.0;1.5;0.4
+CR086;Tropical Fruits;Tea non-shaded;0.95;1.0;1.0;1.5;0.9;1.5;0.4
+CR087;Tropical Fruits;Tea shaded;1.1;1.15;1.15;2.0;0.9;1.5;0.45
+CR088;Grapes and Berries;Berries bushes;0.3;1.05;0.5;1.5;0.6;1.2;0.5
+CR089;Grapes and Berries;Grapes Table or Raisin;0.3;0.85;0.45;2.0;1.0;2.0;0.35
+CR090;Grapes and Berries;Grapes Wine;0.3;0.7;0.45;1.75;1.0;2.0;0.45
+CR091;Grapes and Berries;Hops;0.3;1.05;0.85;5.0;1.0;1.2;0.5
+CR092;Fruit Trees;Almonds no ground cover;0.4;0.9;0.65;5.0;1.0;2.0;0.4
+CR093;Fruit Trees;Apples Cherries Pears killing frost;0.45;0.95;0.7;4.0;1.0;2.0;0.5
+CR094;Fruit Trees;Apples Cherries Pears no frosts;0.6;0.95;0.75;4.0;1.0;2.0;0.5
+CR095;Fruit Trees;Apricots Peaches Stone Fruit killing frost;0.45;0.9;0.65;3.0;1.0;2.0;0.5
+CR096;Fruit Trees;Apricots Peaches Stone Fruit no frosts;0.55;0.9;0.65;3.0;1.0;2.0;0.5
+CR097;Fruit Trees;Avocado no ground cover;0.6;0.85;0.75;3.0;0.5;1.0;0.7
+CR098;Fruit Trees;Citrus 70 percent canopy;0.7;0.65;0.7;4.0;1.2;1.5;0.5
+CR099;Fruit Trees;Citrus 50 percent canopy;0.65;0.6;0.65;3.0;1.1;1.5;0.5
+CR0100;Fruit Trees;Citrus 20 percent canopy;0.5;0.45;0.55;2.0;0.8;1.1;0.5
+CR0101;Fruit Trees;Conifer Trees;1.0;1.0;1.0;10.0;1.0;1.5;0.7
+CR0102;Fruit Trees;Kiwi;0.4;1.05;1.05;3.0;0.7;1.3;0.35
+CR0103;Fruit Trees;Olives;0.65;0.7;0.7;4.0;1.2;1.7;0.65
+CR0104;Fruit Trees;Pistachios no ground cover;0.4;1.1;0.45;4.0;1.0;1.5;0.4
+CR0105;Fruit Trees;Walnut Orchard;0.5;1.1;0.65;4.5;1.7;2.4;0.5
+CR0106;Wetlands;Cattails Bulrushes killing frost;0.3;1.2;0.3;2.0;0.5;1.0;0.5
+CR0107;Wetlands;Cattails Bulrushes no frost;0.6;1.2;0.6;2.0;0.5;1.0;0.5
+CR0108;Wetlands;Short Veg no frost;1.05;1.1;1.1;0.3;0.3;0.5;0.3
+CR0109;Wetlands;Reed Swamp standing water;1.0;1.2;1.0;2.0;0.5;1.0;0.5
+CR0110;Wetlands;Reed Swamp moist soil;0.9;1.2;0.7;2.0;0.5;1.0;0.5
+CR0111;Special;Open Water shallow;1.05;1.05;1.05;0.0;0.0;0.0;0.0
+CR0112;Special;Open Water deep clear;0.65;1.25;1.25;0.0;0.0;0.0;0.0

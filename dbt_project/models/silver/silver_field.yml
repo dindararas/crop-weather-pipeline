@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: silver_field
+    description: 'Silver model for agricultural field information. One row represents current active information for one field'
+    columns:
+      - name: id
+        description: 'Unique identifier for agricultural field'
+        data_type: string
+        data_tests:
+          - unique:
+              config:
+                severity: error
+          - not_null:
+              config:
+                severity: error
+                meta:
+                  priority: 'P1'
+                  action: 'Null field id. Check bronze.stg_field'
+
+      - name: south_coordinate
+        description: 'Latitude 1 for field'
+        data_type: float64
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+
+      - name: west_coordinate
+        description: 'Longitude 1 for field'
+        data_type: float64
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+
+      - name: north_coordinate
+        description: 'Latitude 2 for field'
+        data_type: float64
+
+      - name: east_coordinate
+        description: 'Longitude 2 for field'
+        data_type: float64
+
+      - name: area_m2
+        description: 'Field area in m2'
+        data_type: float64
+
+      - name: crop_name
+        description: 'Name of crop that is planted'
+        data_type: string
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+
+      - name: planting_date
+        description: 'Date when the crop is planted in particular field'
+        data_type: date
+
+      - name: harvest_date
+        description: 'Date when the crop is harvested in particular field'
+        data_type: date
+
+      - name: growth_stage
+        description: 'Growth stage of crop: initial, mid, late'
+        data_type: string
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['initial', 'mid', 'late']
+
+      - name: dwh_created_at
+        description: 'Datetime when data ingested to data warehouse'
+        data_type: datetime

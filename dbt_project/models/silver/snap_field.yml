@@ -1,0 +1,15 @@
+version: 2
+
+snapshots:
+  - name: snap_field
+    description: "SCD Type 2 snapshot to lock historical changes of field and planting data from Google Sheets"
+    columns:
+      - name: dbt_scd_id
+        description: "Unique primary key for each snapshot version"
+        tests:
+          - unique
+          - not_null
+      - name: field_id
+        description: "Unique identifier for the agricultural field"
+        tests:
+          - not_null

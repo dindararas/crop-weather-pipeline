@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: irrigation-dwh
+    schema: bronze
+    description: Raw ingested tables from Google Sheets, CSV, and Open-Meteo API
+    tables:
+      - name: stg_crop
+        description: Static crop reference table from crop.csv
+      - name: stg_field
+        description: Field and planting records ingested from Google Sheets
+      - name: stg_weather_daily
+        description: Daily weather metrics from Open-Meteo API
+      - name: stg_weather_hourly
+        description: Hourly soil temperature and moisture metrics from Open-Meteo API

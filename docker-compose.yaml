@@ -1,0 +1,103 @@
+version: '3.8'
+
+x-airflow-common:
+  &airflow-common
+  image: apache/airflow:2.8.1-python3.10
+  env_file:
+    - .env
+  environment:
+    - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+    - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://postgres:postgres@postgres:5432/analytics
+    - AIRFLOW__CORE__FERNET_KEY=FB0o_zt4e3Ziq3LdUUO7F2Z95cvFFx16hU8jTeR1ASM=
+    - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    - AIRFLOW__LOGGING__LOGGING_LEVEL=INFO
+    - GOOGLE_APPLICATION_CREDENTIALS=/app/gcp_key.json
+    - _PIP_ADDITIONAL_REQUIREMENTS=dbt-core==1.7.9 dbt-bigquery==1.7.7 google-cloud-bigquery db-dtypes pyarrow requests python-dotenv pytz gspread google-auth
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./plugins:/opt/airflow/plugins
+    - ./data:/app/data
+    - ./src:/app/src
+    - ./dbt_project:/app/dbt_project
+    - ./gcp_key.json:/app/gcp_key.json:ro
+  depends_on:
+    postgres:
+      condition: service_healthy
+  networks:
+    - airflow-net
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: analytics
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - airflow-net
+
+  airflow-init:
+    <<: *airflow-common
+    container_name: airflow_init
+    command: >
+      bash -c "airflow db migrate &&
+               airflow users create
+                 --username airflow
+                 --password airflow
+                 --firstname Bagas
+                 --lastname Marin
+                 --role Admin
+                 --email admin@example.org"
+    networks:
+      - airflow-net
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    container_name: airflow_webserver
+    restart: always
+    depends_on:
+      - airflow-init
+    networks:
+      - airflow-net
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    container_name: airflow_scheduler
+    restart: always
+    depends_on:
+      - airflow-init
+    networks:
+      - airflow-net
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase
+    ports:
+      - "3000:3000"
+    volumes:
+      - metabase_data:/metabase-data
+    environment:
+      - MB_DB_FILE=/metabase-data/metabase.db
+    networks:
+      - airflow-net
+
+volumes:
+  pgdata:
+  metabase_data:
+
+networks:
+  airflow-net:
+    driver: bridge

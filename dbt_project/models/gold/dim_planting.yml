@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: dim_planting
+    description: 'Dimension table for planting seasons per field'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - planting_id
+            - field_id
+          config:
+            severity: error
+            meta:
+              priority: 'P1'
+              action: 'Duplicate (planting_id, field_id) composite key found'
+    columns:
+      - name: planting_id
+        description: 'Unique identifier for planting season'
+        data_type: string
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+
+      - name: field_id
+        description: 'Identifier for agricultural field'
+        data_type: string
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+                meta:
+                  priority: 'P1'
+                  action: 'Null field id. Check silver.silver_field'
+
+      - name: crop_id
+        description: 'Identifier for crop'
+        data_type: string     
+        
+      - name: planting_date
+        description: 'Date when the crop is planted in particular field'
+        data_type: date
+
+      - name: harvest_date
+        description: 'Date when the crop is harvested in particular field'
+        data_type: date
+
+      - name: growth_stage
+        description: 'Growth stage of crop : initial, mid, late'
+        data_type: string
+        data_tests:
+          - accepted_values:
+              values: ['initial', 'mid', 'late']
+
+      - name: dwh_created_at
+        description: 'Datetime when data ingested to data warehouse'
+        data_type: date

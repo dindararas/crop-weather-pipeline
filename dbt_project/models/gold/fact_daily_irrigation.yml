@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fact_daily_irrigation
+    description: Fact table for the calculation of water requirement for crop
+    columns:
+      - name: period
+        description: Date of each day
+        data_type: date
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+      - name: field_id
+        description: Identifier for agricultural field
+        data_type: string
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+      - name: crop_id
+        description: Identifier for crop
+        data_type: string
+        data_tests:
+          - not_null:
+              config:
+                severity: error
+      - name: planting_id
+        description: Unique identifier for planting season
+        data_type: string
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
