@@ -17,7 +17,6 @@ from src.notification.send_notification import (
     notify_airflow_failure,
 )
 
-local_tz = pendulum.timezone('Asia/Jakarta')
 
 default_args = {
     'owner': 'data_engineering',
@@ -31,7 +30,7 @@ with DAG(
     dag_id='daily_irrigation_pipeline',
     description='Daily incremental field/weather ingestion, dbt build, and Telegram farmer notification',
     default_args=default_args,
-    start_date=datetime(2026, 11, 1, tzinfo=local_tz),
+    start_date=pendulum.datetime(2026, 11, 1, tz='Asia/Jakarta'),
     schedule='0 6 * * *',  # Runs automatically every day at 06:00 WIB
     catchup=False,
     on_success_callback=notify_airflow_success,
@@ -61,8 +60,8 @@ with DAG(
         task_id='extract_daily_weather',
         bash_command=(
             f'python {APP_ROOT}/src/extract/extract_weather.py '
-            f'--start-date {{{{ macros.ds_add(ds, -1) }}}} '
-            f'--end-date {{{{ ds }}}}'
+            f'--start-date {{{{ data_interval_end.in_timezone("Asia/Jakarta").subtract(days=2).strftime("%Y-%m-%d") }}}} '
+            f'--end-date {{{{ data_interval_end.in_timezone("Asia/Jakarta").subtract(days=1).strftime("%Y-%m-%d") }}}}'
         ),
     )
 

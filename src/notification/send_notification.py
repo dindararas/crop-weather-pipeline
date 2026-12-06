@@ -6,7 +6,7 @@ log execution metrics into BigQuery gold.notification_log, and send pipeline ale
 # import libraries
 import os
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 import pytz
 import requests
@@ -84,6 +84,7 @@ def send_telegram_message(bot_token, chat_id, text):
 def already_sent_today(client, period_str):
     """
     function to check if notification for today has already been sent (idempotency check)
+    period_str is the run date (today), not the date of the weather data
     """
     table_id = f'{GCP_PROJECT_ID}.gold.notification_log'
     try:
@@ -150,7 +151,8 @@ def log_notification_to_bq(client, period_str, total_rows_fetched, rows_sent, st
 
 def fetch_today_irrigation_data(client, period_str):
     """
-    function to fetch today irrigation recommendations from gold.fact_daily_irrigation
+    function to fetch irrigation recommendations from gold.fact_daily_irrigation
+    period_str is the date of the weather data used for the recommendation (yesterday)
     """
     query = f"""
         SELECT
@@ -165,6 +167,7 @@ def fetch_today_irrigation_data(client, period_str):
             , net_irrigation_mm
             , recommended_irrigation_liters
             , estimated_irrigation_minutes
+            , assumed_flow_liters_per_minute
         FROM `{GCP_PROJECT_ID}.gold.fact_daily_irrigation`
         WHERE period = DATE('{period_str}')
         ORDER BY field_id, crop_name
@@ -188,13 +191,13 @@ def format_irrigation_message(row):
     need_mm = row.get('net_irrigation_mm') or 0.0
     liters = row.get('recommended_irrigation_liters') or 0.0
     minutes = row.get('estimated_irrigation_minutes') or 0.0
-    flow_rate = row.get('assumed_flow_liters_per_minute') or 120.0
+    flow_rate = row.get('assumed_flow_liters_per_minute') or 900.0
 
+    # growth stage values follow silver_field: initial, mid, late
     stage_map = {
         'initial': 'Fase Awal',
-        'development': 'Fase Pertumbuhan',
-        'mid_season': 'Fase Pertengahan',
-        'late_season': 'Fase Akhir / Panen',
+        'mid': 'Fase Pertengahan',
+        'late': 'Fase Akhir / Panen',
     }
     stage_label = stage_map.get(str(growth_stage).lower(), growth_stage)
 
@@ -225,7 +228,7 @@ def format_irrigation_message(row):
 
     return (
         f'🌾 *REKOMENDASI PENYIRAMAN HARIAN*\n'
-        f'📅 Tanggal: {date_str}\n'
+        f'📅 Berdasarkan data: {date_str}\n'
         f'📍 Lahan: *{field_id}* | Tanaman: *{crop_name}* ({stage_label})\n\n'
         f'{status_header}\n'
         f'{irrigation_details}\n\n'
@@ -237,10 +240,14 @@ def format_irrigation_message(row):
 
 def send_irrigation_recommendations(force=False):
     """
-    main function to fetch today irrigation data, send to Farmer Bot, and log to BigQuery
+    main function to fetch yesterday irrigation data, send to Farmer Bot, and log to BigQuery
     """
     client = get_bq_client()
-    today_str = datetime.now(pytz.timezone(TZ)).strftime('%Y-%m-%d')
+    now = datetime.now(pytz.timezone(TZ))
+    # run date: used as the key in notification_log (idempotency check)
+    today_str = now.strftime('%Y-%m-%d')
+    # data date: recommendation is based on yesterday's complete weather data
+    data_date_str = (now - timedelta(days=1)).strftime('%Y-%m-%d')
 
     if not force and already_sent_today(client, today_str):
         logger.info(f'Notifications for {today_str} were already sent (idempotent skip)')
@@ -249,11 +256,11 @@ def send_irrigation_recommendations(force=False):
     records = []
     rows_sent = 0
     try:
-        records = fetch_today_irrigation_data(client, today_str)
+        records = fetch_today_irrigation_data(client, data_date_str)
         if not records:
-            logger.warning(f'No rows found in fact_daily_irrigation for {today_str}')
-            log_notification_to_bq(client, today_str, 0, 0, 'EMPTY')
-            return {'total_rows_fetched': 0, 'rows_sent': 0, 'status': 'EMPTY'}
+            # fail loudly so the alert bot reports it, instead of a "succeeded" DAG with no data
+            logger.warning(f'No rows found in fact_daily_irrigation for {data_date_str}')
+            raise ValueError(f'No rows found in fact_daily_irrigation for {data_date_str}')
 
         for row in records:
             msg = format_irrigation_message(row)

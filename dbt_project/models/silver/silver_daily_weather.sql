@@ -10,27 +10,11 @@
 }}
 
 WITH daily_bronze AS (
-    SELECT * FROM {{source('bronze', 'stg_weather_daily')}}
-    {% if is_incremental() %}
-        {% if var('backfill_start_date', none) is not none %}
-            WHERE DATE(time) >= DATE('{{ var("backfill_start_date") }}')
-        {% else %}
-            -- take weather+soil data at least 3 days before just in case there will be missing weather data due to pipeline error
-            WHERE DATE(time) >= DATE_SUB(CURRENT_DATE('Asia/Jakarta'), INTERVAL 3 DAY)
-        {% endif %}
-    {% endif %}
+    SELECT * FROM {{ source('bronze', 'stg_weather_daily') }}
 )
 
 , hourly_bronze AS (
-    SELECT * FROM {{source('bronze', 'stg_weather_hourly')}}
-    {% if is_incremental() %}
-        {% if var('backfill_start_date', none) is not none %}
-            WHERE DATE(time) >= DATE('{{ var("backfill_start_date") }}')
-        {% else %}
-            -- take weather+soil data at least 3 days before just in case there will be missing weather data due to pipeline error
-            WHERE DATE(time) >= DATE_SUB(CURRENT_DATE('Asia/Jakarta'), INTERVAL 3 DAY)
-        {% endif %}
-    {% endif %}
+    SELECT * FROM {{ source('bronze', 'stg_weather_hourly') }}
 )
 
 -- DATA TRANSFORMATION
